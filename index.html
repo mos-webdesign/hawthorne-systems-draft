@@ -23,6 +23,12 @@ body{font-family:Barlow,sans-serif;background:#fff;color:#16202e;font-size:19px}
 .teile{background:#e6eaef;padding:90px 0}.teile .w{display:grid;grid-template-columns:1fr 2fr;gap:60px}.teile p{font:600 clamp(28px,3.1vw,44px)/1.22 'Barlow Condensed',sans-serif;color:#173a6b}
 .kon{background:#c21a0b;color:#fff;padding:80px 0}.kon .w{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:44px;align-items:end}.kon a{font-weight:600}.kon a:hover{text-decoration-thickness:3px}.fuss{background:#c21a0b;color:#fff}
 @media(max-width:760px){.top img{width:150px}.netz{padding-top:30px}.netz .ein{display:block}.ein p{padding:16px 0 22px}.rohr{display:none}.orte{grid-template-columns:1fr 1fr}.orte button{font-size:21px;padding:14px 12px}.orte button:last-child{grid-column:1/3}.anl article,.um .kopf,.teile .w,.kon .w{grid-template-columns:1fr;gap:22px}.anl article{gap:0}.anl img{height:270px}.anl article>div{padding:28px 20px 36px}.um,.teile,.kon{padding:56px 0}.film img{height:260px}.tage button{padding:13px 10px;font-size:16px}}
+@media(hover:hover){.kn:active,.tel:active,button:active{transform:scale(.97)}
+.top nav a{background:linear-gradient(#c21a0b,#c21a0b) 0 100%/0 3px no-repeat;transition:background-size .25s cubic-bezier(.2,.8,.2,1),color .15s;padding:4px 0}.top nav a:hover{background-size:100% 3px}
+.orte button{transition:background-color .15s,color .15s,border-color .15s,padding .25s cubic-bezier(.2,.8,.2,1)}.orte button:hover{border-color:#ffc61a;padding-left:26px}.rohr .p{transition:opacity .25s}.rohr .p.vor{opacity:.75}
+.anl img{object-position:50% 100%;transition:object-position 1.4s cubic-bezier(.2,.8,.2,1)}.anl img:hover{object-position:50% 0}.kn{transition:background-color .15s,padding .25s cubic-bezier(.2,.8,.2,1)}.kn:hover{padding-right:38px}
+.te{transition:background-color .15s,color .15s;padding:0 .12em;margin:0 -.12em}.te:hover{background:#ffc61a;color:#16202e}
+}
 </style></head>
 <body><a class="skip" href="#inhalt">Skip to content</a>
 <header class="top"><div class="w"><a href="#"><img src="assets/logo.webp" width="498" height="238" alt="HSI, Hawthorne Systems, Inc." ></a><nav><a href="#systems">Systems</a><a href="#switchover">Switchover</a><a href="#equipment">Equipment</a><a class="tel nb" href="tel:+14196435861">419-643-5861</a></nav></div></header>
@@ -51,6 +57,7 @@ const X=[125,383,640,897,1155],s=$('.rohr'),wege=X.map(x=>x>1000?`M${x} 250V168`
 s.innerHTML=wege.map(d=>`<path class="r" d="${d}"/>`).join('')+wege.map(d=>`<path class="r2" d="${d}" transform="translate(-6,-6)"/>`).join('')+wege.map(d=>`<path class="p" d="${d}"/>`).join('')+'<path d="M1083 20h144v104l-30 46h-84l-30-46z" fill="#2b63ab"/><circle cx="1155" cy="92" r="42" fill="#0f2a50"/><g class="fan" fill="#ffc61a"><path d="M1155 92q-10-34 12-38 14 12-12 38zM1155 92q34-10 38 12-12 14-38-12zM1155 92q10 34-12 38-14-12 12-38zM1155 92q-34 10-38-12 12-14 38 12z"/><circle cx="1155" cy="92" r="7"/></g>';
 const ob=$$('.orte button'),ar=$$('.anl article'),pp=$$('.rohr .p'),geh=n=>{drueck(ob,ob[n]);ar.forEach((a,i)=>a.hidden=i!==n);pp.forEach((p,i)=>p.classList.toggle('an',i===n))};ob.forEach((b,n)=>b.onclick=()=>geh(n));geh(0);
 const tb=$$('.tage button'),ti=$$('.film img');ti.forEach(i=>i.loading='eager');tb.forEach((b,n)=>b.onclick=()=>{drueck(tb,b);ti.forEach((x,i)=>x.classList.toggle('an',i===n))});
+const teil=(q,re)=>{const p=$(q);p.innerHTML=p.textContent.split(re).map(t=>'<span class="te">'+t.replace(/&/g,'&amp;')+'</span>').join(' ')};teil('.teile p',/(?<=,) /);const luft=$('.fan').getAnimations()[0];ob.forEach((b,n)=>{b.onmouseenter=()=>{pp[n].classList.add('vor');if(luft)luft.playbackRate=4};b.onmouseleave=()=>{pp[n].classList.remove('vor');if(luft)luft.playbackRate=1}});tb.forEach(b=>b.addEventListener('mouseenter',()=>b.click()));
 
 </script>
 </body></html>
